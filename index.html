@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Silver Demand — Live Dashboard 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Silver Dashboard">
+        <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M14 6 L14 22 M8 10 L14 6 L20 10 M8 18 L14 22 L20 18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <span>Silver Demand — Live</span>
+    </div>
+    <nav>
+      <a href="#live-ticker">Live Price</a>
+      <a href="#overview">Overview</a>
+      <a href="#demand-map">Demand Map</a>
+      <a href="#retail-heatmap">Retail Heat Map</a>
+      <a href="#correlation">Correlation</a>
+      <a href="#data-table">Data Table</a>
+    </nav>
+    <div class="header-right">
+      <div class="live-badge" id="live-indicator">
+        <span class="live-dot"></span>
+        <span class="live-text">LIVE</span>
+      </div>
+      <button data-theme-toggle aria-label="Switch theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- LIVE PRICE TICKER -->
+  <section class="ticker-bar" id="live-ticker">
+    <div class="ticker-inner">
+      <div class="ticker-item main-price">
+        <span class="ticker-label">Silver (XAG/USD)</span>
+        <span class="ticker-value" id="live-price">$--</span>
+        <span class="ticker-delta" id="live-change">--</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Gold (XAU/USD)</span>
+        <span class="ticker-value" id="gold-price">$--</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Gold/Silver Ratio</span>
+        <span class="ticker-value" id="gs-ratio">--</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Last Updated</span>
+        <span class="ticker-value" id="last-updated">--</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO / OVERVIEW -->
+  <section class="hero" id="overview">
+    <div class="hero-content">
+      <h1>Global Silver Demand<br><span class="accent">2025–2026 Live Intelligence</span></h1>
+      <p class="hero-sub">Silver market in its 6th consecutive deficit year. Demand across 28 countries — industrial, retail, jewelry — with live price feeds and inflation correlation.</p>
+      <div class="kpi-row">
+        <div class="kpi">
+          <span class="kpi-value">1.12B</span>
+          <span class="kpi-label">2025 Total Demand (oz)</span>
+          <span class="kpi-delta down">-4% YoY</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">665M</span>
+          <span class="kpi-label">2025 Industrial (oz)</span>
+          <span class="kpi-delta down">-2% YoY</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">227M</span>
+          <span class="kpi-label">2026F Bar & Coin (oz)</span>
+          <span class="kpi-delta up">+20% YoY</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">67M</span>
+          <span class="kpi-label">2026F Deficit (oz)</span>
+          <span class="kpi-delta up">6th yr deficit</span>
+        </div>
+      </div>
+      <div class="kpi-row" style="margin-top: var(--space-4);">
+        <div class="kpi">
+          <span class="kpi-value" id="kpi-price">$81</span>
+          <span class="kpi-label">Spot Price (Live)</span>
+          <span class="kpi-delta up">+147% in 2025</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">800M+</span>
+          <span class="kpi-label">Cumulative Deficit (2021-25)</span>
+          <span class="kpi-delta down">= 1 yr mine supply</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">650M</span>
+          <span class="kpi-label">2026F Industrial (oz)</span>
+          <span class="kpi-delta down">-2% (PV thrifting)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">178M</span>
+          <span class="kpi-label">2026F Jewelry (oz)</span>
+          <span class="kpi-delta down">-9% (price impact)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMAND MAP -->
+  <section class="section" id="demand-map">
+    <h2>Silver Demand by Country</h2>
+    <p class="section-desc">2025 estimated demand by country. Hover for breakdown. Toggle between demand categories. Data: Silver Institute WSS 2025, Metals Focus, Nov 2025 interim update.</p>
+    <div class="map-controls">
+      <button class="tab active" data-map="total">Total Demand</button>
+      <button class="tab" data-map="industrial">Industrial</button>
+      <button class="tab" data-map="investment">Retail Investment</button>
+      <button class="tab" data-map="jewelry">Jewelry</button>
+    </div>
+    <div class="map-container" id="demand-map-svg"></div>
+    <div class="map-legend" id="demand-legend"></div>
+  </section>
+
+  <!-- RETAIL HEATMAP -->
+  <section class="section" id="retail-heatmap">
+    <h2>Retail Silver Trading Heat Map</h2>
+    <p class="section-desc">Physical bar & coin investment volumes by country. US/India/Germany/Australia = ~80% of global retail investment. 2026 forecast: +20% to 227 Moz as Western investors return.</p>
+    <div class="map-container" id="retail-map-svg"></div>
+    <div class="map-legend" id="retail-legend"></div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Retail Investment by Country (2025E, Moz)</h3>
+        <canvas id="retailBarChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Retail Investment Trend — Top 4 Markets</h3>
+        <canvas id="retailTrendChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORRELATION -->
+  <section class="section" id="correlation">
+    <h2>Retail Trading Volume vs. Inflation</h2>
+    <p class="section-desc">Scatter plot of retail silver investment vs. CPI inflation. In 2025-2026, Turkey remains the high-inflation outlier with premiums of $9+/oz above London benchmark.</p>
+    <div class="chart-grid">
+      <div class="chart-card wide">
+        <h3>Scatter: Retail Silver Investment vs. CPI Inflation (2025/2026)</h3>
+        <canvas id="scatterChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>CPI Inflation by Country (Latest, %)</h3>
+        <canvas id="cpiBarChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Silver Usage Breakdown 2026F</h3>
+        <canvas id="usagePieChart"></canvas>
+      </div>
+    </div>
+    <div class="insight-box">
+      <h3>Key Insight: Inflation-Silver Correlation in 2025-2026</h3>
+      <p>Silver prices surged 147% in 2025 as inflation concerns, tariff uncertainties, and safe-haven demand converged. Turkey ($9+/oz retail premiums) and India (+21% retail demand in 2024, sustained into 2025) show the strongest inflation-demand link. In the US, retail investment plunged -46% in 2024 but is forecast to recover in 2026 as investors accept new price levels. Germany saw partial recovery (+25% YoY in 2025) after the 2023 VAT shock. The correlation strengthens above 5% CPI (r = 0.7-0.9) but weakens in moderate-inflation economies where policy and culture dominate.</p>
+    </div>
+  </section>
+
+  <!-- DATA TABLE -->
+  <section class="section" id="data-table">
+    <h2>Country-Level Silver Data (2025/2026)</h2>
+    <p class="section-desc">Click column headers to sort. Data reflects 2025 estimates with 2026 forecasts where available.</p>
+    <div class="table-wrapper">
+      <table id="data-table-el">
+        <thead>
+          <tr>
+            <th data-sort="country">Country</th>
+            <th data-sort="industrial">Industrial (Moz)</th>
+            <th data-sort="jewelry">Jewelry (Moz)</th>
+            <th data-sort="silverware">Silverware (Moz)</th>
+            <th data-sort="investment">Bar & Coin (Moz)</th>
+            <th data-sort="total">Total (Moz)</th>
+            <th data-sort="cpi">CPI (%)</th>
+            <th data-sort="usage">Primary Usage</th>
+          </tr>
+        </thead>
+        <tbody id="data-tbody"></tbody>
+      </table>
+    </div>
+    <p class="source-note">Sources: Silver Institute WSS 2025, Nov 2025 Interim Update, Feb 2026 Forecast, Metals Focus Aug 2025 Report, Reuters Feb 2026, Trading Economics (CPI as of Jan-Feb 2026), J.P. Morgan Feb 2026 Outlook. Industrial data reflects 2025 actuals where available. Bar & Coin data is 2025E from Metals Focus. CPI is latest available reading.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Data: Silver Institute, Metals Focus, J.P. Morgan, Reuters, Trading Economics, IMF. Live prices: GoldAPI.io / Metals-API.</p>
+    <p>Silver spot: ~$81/oz (Mar 2026). Prices refresh every 60 seconds when tab is active.</p>
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
